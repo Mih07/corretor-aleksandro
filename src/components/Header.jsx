@@ -1,8 +1,13 @@
-
 import { useState } from "react";
 
 function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
+
+  const mensagem = encodeURIComponent(
+    "Olá, Aleksandro! Acessei seu site e gostaria de conhecer melhor seu trabalho como corretor de imóveis. Tenho interesse em conversar sobre compra, venda ou locação de um imóvel. Podemos conversar?"
+  );
+
+  const linkWhatsApp = `https://wa.me/5511996108920?text=${mensagem}`;
 
   const links = [
     { nome: "Início", destino: "#inicio" },
@@ -16,13 +21,13 @@ function Header() {
 
   return (
     <header className="relative z-50 bg-[#071B33] border-b border-[#D8AD55]/40">
-      <div className="max-w-[2000px] mx-auto px-10 py-7 flex items-center justify-between">
+      <div className="max-w-[2000px] mx-auto px-6 lg:px-8 py-5 flex items-center justify-between gap-4">
 
         {/* LOGO */}
-        <a href="#inicio" className="flex items-center gap-3">
+        <a href="#inicio" className="flex items-center gap-3 shrink-0">
           <svg
             viewBox="0 0 64 64"
-            className="w-20 h-20 text-[#D8AD55]"
+            className="w-16 h-16 text-[#D8AD55]"
             fill="none"
             stroke="currentColor"
             strokeWidth="3"
@@ -38,11 +43,11 @@ function Header() {
           </svg>
 
           <div className="leading-tight">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-white">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-white">
               Aleksandro Lopes
             </h2>
 
-            <p className="text-[#D8AD55] text-base md:text-lg font-bold tracking-wide">
+            <p className="text-[#D8AD55] text-sm md:text-base font-bold tracking-wide">
               CORRETOR DE IMÓVEIS
             </p>
 
@@ -53,12 +58,12 @@ function Header() {
         </a>
 
         {/* MENU DESKTOP */}
-        <nav className="hidden lg:flex items-center gap-8 xl:gap-8">
+        <nav className="hidden lg:flex flex-1 items-center justify-center gap-3 xl:gap-5">
           {links.map((link) => (
             <a
               key={link.destino}
               href={link.destino}
-              className="text-white text-lg xl:text-xl font-medium hover:text-[#D8AD55] transition-colors duration-300"
+              className="text-white text-sm xl:text-base font-medium whitespace-nowrap hover:text-[#D8AD55] transition-colors duration-300"
             >
               {link.nome}
             </a>
@@ -67,12 +72,12 @@ function Header() {
 
         {/* BOTÃO WHATSAPP */}
         <a
-          href="https://wa.me/5511996108920"
+          href={linkWhatsApp}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-2 border-2 border-[#D8AD55] text-white px-7 py-4 rounded-full text-base font-bold hover:bg-[#D8AD55] hover:text-[#071B33] transition-all duration-300"
+          className="hidden lg:inline-flex shrink-0 items-center justify-center border-2 border-[#D8AD55] text-white px-5 py-3 rounded-full text-sm font-bold ml-3 hover:bg-[#D8AD55] hover:text-[#071B33] transition-all duration-300"
         >
-          <span>WhatsApp</span>
+          WhatsApp
         </a>
 
         {/* BOTÃO MENU MOBILE */}
@@ -102,7 +107,7 @@ function Header() {
           ))}
 
           <a
-            href="https://wa.me/5511996108920"
+            href={linkWhatsApp}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#D8AD55] text-[#071B33] text-center font-bold py-3 rounded-full"
